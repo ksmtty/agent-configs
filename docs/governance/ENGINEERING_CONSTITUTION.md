@@ -1,17 +1,18 @@
 ---
 title: Adapted Engineering Constitution
 document_class: AUTHORITATIVE
-status: PROPOSED
+status: APPROVED
 owner: repo-owner
 version: "1.0"
-authoritative: false
+authoritative: true
+approved_date: 2026-12-04
 rule_tier: MANDATORY_CHALLENGEABLE
 date: 2026-12-03
 ---
 
 # Adapted Engineering Constitution (On-Demand Reference)
 
-> **STATUS: PROPOSED** — Distilled from the Dec 3, 2026 governance adaptation. Loaded on demand alongside the ≤ 10 `always_on` invariants in `AGENTS.md`. (`rule_tier: MANDATORY_CHALLENGEABLE`).
+> **STATUS: APPROVED** — Approved by the repository owner on 2026-12-04 (`rule_tier: MANDATORY_CHALLENGEABLE`). Loaded on demand alongside the ≤ 10 `always_on` invariants in `AGENTS.md`.
 
 1. **Change Control & Precedence (`EC-001`–`EC-003`, `EC-042`):** Follow the six-tier normative hierarchy (`AGENTS.md` + Constitution → Approved Architecture/Specs → Accepted ADRs + `TECH_BASELINE.md` + License Policy → Contracts → Standards → Skills/CI). Research notes, derived graphs, and inline code comments are strictly non-authoritative.
 2. **Search & Config First (`EC-004`, `EC-005`, `EC-040`):** Search existing modules and configuration before adding code, knobs, or dependencies.

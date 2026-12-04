@@ -1,17 +1,18 @@
 ---
 title: Document Governance Standard V1
 document_class: CONTROLLED_STANDARD
-status: PROPOSED
+status: APPROVED
 owner: repo-owner
 version: "1.0"
-authoritative: false
+authoritative: true
+approved_date: 2026-12-04
 rule_tier: MANDATORY_CHALLENGEABLE
 date: 2026-12-03
 ---
 
 # Document Governance Standard V1
 
-> **STATUS: PROPOSED** — Pending owner approval (`§14`). (`rule_tier: MANDATORY_CHALLENGEABLE`).
+> **STATUS: APPROVED** — Approved by the repository owner on 2026-12-04 (`rule_tier: MANDATORY_CHALLENGEABLE`).
 
 ## §1. Normative vs. Non-Normative Document Classes
 
