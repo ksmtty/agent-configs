@@ -1,0 +1,16 @@
+{
+  "accident-guardrails": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./hooks/accident-guard.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
