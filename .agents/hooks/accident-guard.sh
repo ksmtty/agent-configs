@@ -4,6 +4,13 @@ import json
 import re
 import sys
 
+GIT_PUSH_RE = re.compile(
+    r"\bgit\s+(?:(?:-C\s+\S+|--git-dir(?:=|\s+)\S+|--work-tree(?:=|\s+)\S+|-c\s+\S+)\s+)*push\b"
+)
+PROTECTED_PUSH_REPOS_RE = re.compile(
+    r"(?:^|[/\s'\"=_-])(agent-configs|software-factory|software-factory-blueprint|public-blueprint)\b"
+)
+
 DENY_PATTERNS = (
     (re.compile(r"(^|[;&|\s])rm\s+-[^\s]*r[^\s]*f[^\s]*\s+(/($|\s)|/\*|\~($|/|\s)|\$HOME($|/|\s))"), "Refusing catastrophic recursive delete targeting root or home directory."),
     (re.compile(r"(^|[;&|\s])rm\s+-[^\s]*f[^\s]*r[^\s]*\s+(/($|\s)|/\*|\~($|/|\s)|\$HOME($|/|\s))"), "Refusing catastrophic recursive delete targeting root or home directory."),
@@ -18,10 +25,20 @@ ASK_PATTERNS = (
 )
 
 
-def evaluate(command: str) -> dict:
+def evaluate(command: str, cwd: str = "") -> dict:
     for pattern, reason in DENY_PATTERNS:
         if pattern.search(command):
             return {"decision": "deny", "reason": reason}
+    if GIT_PUSH_RE.search(command):
+        if PROTECTED_PUSH_REPOS_RE.search(command) or PROTECTED_PUSH_REPOS_RE.search(cwd):
+            return {
+                "decision": "deny",
+                "reason": "Human-only git push: agents must never push agent-configs, software-factory, or public blueprint repositories.",
+            }
+        for pattern, reason in ASK_PATTERNS[:1]:
+            if pattern.search(command):
+                return {"decision": "ask", "reason": reason}
+        return {"decision": "ask", "reason": "Pushing commits to a remote repository requires confirmation."}
     for pattern, reason in ASK_PATTERNS:
         if pattern.search(command):
             return {"decision": "ask", "reason": reason}
@@ -37,7 +54,8 @@ def main() -> int:
 
     args = payload.get("toolCall", {}).get("args", {})
     command = args.get("CommandLine") or args.get("command") or ""
-    print(json.dumps(evaluate(str(command))))
+    cwd = payload.get("cwd") or ""
+    print(json.dumps(evaluate(str(command), str(cwd))))
     return 0
 
 
