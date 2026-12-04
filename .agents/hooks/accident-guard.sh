@@ -8,7 +8,7 @@ GIT_PUSH_RE = re.compile(
     r"\bgit\s+(?:(?:-C\s+\S+|--git-dir(?:=|\s+)\S+|--work-tree(?:=|\s+)\S+|-c\s+\S+)\s+)*push\b"
 )
 PROTECTED_PUSH_REPOS_RE = re.compile(
-    r"(?:^|[/\s'\"=_-])(agent-configs|software-factory|software-factory-blueprint|public-blueprint)\b"
+    r"(?:^|[/\s'\"=_-])(agent-configs|software-factory-blueprint|public-blueprint)\b"
 )
 
 DENY_PATTERNS = (
@@ -33,7 +33,7 @@ def evaluate(command: str, cwd: str = "") -> dict:
         if PROTECTED_PUSH_REPOS_RE.search(command) or PROTECTED_PUSH_REPOS_RE.search(cwd):
             return {
                 "decision": "deny",
-                "reason": "Human-only git push: agents must never push agent-configs, software-factory, or public blueprint repositories.",
+                "reason": "Human-only git push: agents must never push public-origin repositories (agent-configs, software-factory-blueprint, public-blueprint).",
             }
         for pattern, reason in ASK_PATTERNS[:1]:
             if pattern.search(command):
