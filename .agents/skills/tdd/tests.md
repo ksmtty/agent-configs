@@ -75,3 +75,25 @@ test("calculateTotal sums line items", () => {
   expect(calculateTotal([{ price: 10 }, { price: 5 }])).toBe(15);
 });
 ```
+
+**String-grep on structured configs/rules**: Passes even if commented out, placed in the wrong chain, or overridden by an earlier allow rule.
+
+```python
+# BAD: Passes if rule is commented out or in the wrong chain
+assert "policy drop" in nft_rules
+assert "gitleaks" in ci_yaml
+
+# GOOD: Parse structure and assert chain/precedence or execute against a real fixture
+parsed = parse_nft_ruleset(nft_rules)
+assert "policy drop;" in parsed[("inet", "factory_egress")]["forward_factory"]["header"]
+```
+
+**Circular mocks vs real fixtures & fail-closed boundaries**: Mocking a tool to echo the exact string your parser expects proves nothing; omitting malformed/NaN/missing-tool cases hides fail-open bugs.
+
+```python
+# BAD: Circular mock + happy-path-only quota check
+assert decide_launch(usage_payload=make_usage(gemini_weekly=0.5))["action"] == "launch_cloud"
+
+# GOOD: Real edge cases fail closed (missing != zero, NaN != finite)
+assert decide_launch(usage_payload=make_usage(gemini_weekly="nan"))["action"] == "probe_error"
+```
