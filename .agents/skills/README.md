@@ -7,16 +7,19 @@ Universal skills installed unmodified into `.agents/skills/` apply across all re
 ### 1. Matt Pocock SDLC Stage Spine
 - **Upstream:** `https://github.com/mattpocock/skills`
 - **Pinned commit:** `58af1d77d729302e277e034758973e42561a63f8`
-- **License:** MIT
+- **License:** MIT ([LICENSE-mattpocock.txt](./LICENSE-mattpocock.txt))
 
 | Skill | Purpose |
 |---|---|
-| [grill-me](./grill-me/SKILL.md) | Stress-test requirements and resolve design ambiguities before writing specs |
+| [grill-me](./grill-me/SKILL.md) | Entry wrapper that invokes `grilling` to stress-test plans or designs |
+| [grilling](./grilling/SKILL.md) | Relentlessly interview the user round-by-round across the decision tree |
 | [to-spec](./to-spec/SKILL.md) | Synthesize agreed requirements into a structured spec with clear test seams |
 | [to-tickets](./to-tickets/SKILL.md) | Slice specs into vertical-slice, independently testable implementation tickets |
 | [implement](./implement/SKILL.md) | Execute vertical-slice implementation workflows cleanly |
 | [tdd](./tdd/SKILL.md) | Enforce Red → Green → Refactor test-driven development at agreed seams |
+| [codebase-design](./codebase-design/SKILL.md) | Shared vocabulary for deep modules, clean seams, and testable interfaces |
 | [code-review](./code-review/SKILL.md) | Audit diffs against specs, invariants, and test integrity |
+| [setup-matt-pocock-skills](./setup-matt-pocock-skills/SKILL.md) | Configure a repo's issue tracker, triage labels, and domain doc layout |
 
 ### 2. Official Anthropic Engineering & Authoring Skills
 - **Upstream:** `https://github.com/anthropics/skills`
