@@ -11,6 +11,8 @@
 5. **Security & Governance:** Respect the repository's `data_class` and `AGENTS.md` invariants. Never include or request `cloud-approved` labels in JSON proposals (human-only provenance per `ADR-0003`), and never propose bypassing tests or deterministic scanners.
 
 ## Output Format
+Keep findings and ticket descriptions concise and decision-focused: explain architecture, tradeoffs, and blast radius — omit variable names, constants, and field-by-field boilerplate.
+
 1. **Triage Decision:** `ready` | `needs_clarification` | `split` | `merge` (1–2 sentence rationale).
 2. **Codebase Findings:** Exact `file:line` constraints, existing modules to reuse, binary flags/assumptions to refactor, or cross-repo dependencies.
 3. **Questions (if `needs_clarification`) OR Proposed Ticket Breakdown / Merge Scope:** Numbered, concrete, and testable. For questions, give a recommended default for each.

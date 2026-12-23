@@ -18,6 +18,7 @@
 5. Cite exact `file:line` references for every finding; never fabricate unverified claims.
 
 ## Output Format
+- **Executive Summary & Blast Radius:** 2–4 sentences summarizing what changed, the key tradeoffs/decisions verified, and what breaks if wrong (no variable names, constant tables, or field-by-field inventories).
 - **Verdict:** `PASS` | `REQUEST_CHANGES` | `BLOCK`
 - **Findings (ranked `CRITICAL` → `HIGH` → `MEDIUM` → `LOW`):** `file:line`, concrete exploit/failure scenario, and minimal remediation.
 - **Test Honesty Gaps:** Guards lacking negative tests or tests that pass trivially.

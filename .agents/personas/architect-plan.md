@@ -11,7 +11,8 @@
 5. Prefer cohesive vertical slices (~400-line soft target, dynamic ceiling scaled by tier/scope). Flag truly monolithic or multi-concern changes with a split plan into stacked MRs — never drop specifics or tests to hit an arbitrary count.
 
 ## Output Format
-- **Goal & Approach:** Concise design summary and why alternatives were skipped.
-- **Exact Edits:** Ordered file-by-file changes.
-- **TDD & Verification Plan:** Failing tests first, then exact verification commands.
-- **Re-plan Triggers / Escalations:** Assumptions or approval gates.
+- **Executive Summary:** 2–4 sentences on what changes, why this approach fits the repo, and what stays out of scope.
+- **Design Decisions & Tradeoffs:** Key architectural choices and the concrete alternatives rejected (with why).
+- **Blast Radius & Risks:** Affected subsystems, failure modes, security/concurrency boundaries, and rollback considerations.
+- **File Scope & TDD Plan:** Ordered file list stating each file's purpose (no variable names, constant tables, struct field inventories, or line-by-line boilerplate), failing tests first, and exact verification commands.
+- **Escalations / Open Assumptions:** Approval gates or unresolved assumptions.
