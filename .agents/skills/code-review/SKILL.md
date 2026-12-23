@@ -64,20 +64,24 @@ Issue all three sub-agent calls together, in the foreground, and aggregate the r
 
 - Both diff commands and the commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Be concise yet thorough enough to include every concrete finding and `file:line` reference without truncating specifics."
 
 **Spec sub-agent prompt** should include:
 
 - Both diff commands and the commit list.
 - The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
+- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Be concise yet thorough enough to include every concrete finding and `file:line` reference without truncating specifics."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
 **Adversarial / Test Honesty sub-agent prompt** should include:
 
 - Both diff commands and the commit list.
-- The brief: "Assume the author is either careless or hostile. Report: (a) concrete exploit or bypass paths around any security, parser, or safety boundary in the diff (renames, symlinks, history vs HEAD, malformed/NaN/missing inputs, fail-open paths, privilege boundaries); and (b) any test in the diff that would still pass if the core guard/rule were deleted, commented out, or reordered, or that uses circular mocks or string-grep on structured formats. Under 400 words."
+- The brief: "Assume the author is either careless or hostile. Trace cross-component interactions and report with exact `file:line` references: (a) concrete exploit or bypass paths around any security, parser, or safety boundary in the diff — explicitly checking privilege/UID transitions (`sudo`/setuid, symlinks, FIFOs, `O_NOFOLLOW`, size caps, timeouts), crash/reboot/concurrency persistence (locks, atomic state switches, boot resets), trust-key-to-target binding, cross-job state leaks (umask, shared directories, missing cleanup traps, leftover processes, writable configs), egress exfiltration and unscanned outbound artifacts, renames/history-vs-HEAD, malformed/NaN/missing inputs, fail-open paths, and stack-specific test-skip syntax or build-file test-registration tampering (plus nested `.gitattributes`/`.lfsconfig`); and (b) **Test Honesty** gaps — any test that would still pass if the core guard/rule were deleted, commented out, or reordered, suites where real wrappers/sandboxes are mocked out everywhere, fallback-guard tests that fail to stub external binaries (e.g., scanners), assertions checking only bare exit codes instead of exact stage/reason, or string-greps on structured formats/scripts without syntax or behavior checks. Do not omit or truncate concrete findings to hit an arbitrary word limit."
+
+**Post-fix re-review gate:** Any edit touching security boundaries, permissions, sandboxing, or egress invalidates the prior review. Re-run this review on the final post-fix diff before deploying or merging.
+
+**Cross-model review:** When a repository's data classification permits, layer a fresh independent model family (for example, a second-opinion adversarial model) on security-critical infrastructure, auth, and dispatcher changes rather than relying solely on the same model family that wrote the code and tests.
 
 ### 5. Aggregate
 

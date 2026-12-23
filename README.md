@@ -4,6 +4,7 @@ Universal agent practices, rules, skills, lifecycle guardrails, and governance s
 
 - **Always-on invariants:** [AGENTS.md](./AGENTS.md) (capped at 10 invariants)
 - **On-demand rules:** [.agents/rules/](./.agents/rules/) (`trigger: model_decision`)
+- **Agent personas:** [.agents/personas/](./.agents/personas/) (triage, plan, implement, QA, advisory security/deps, adversarial review)
 - **External & shared skills:** [.agents/skills/README.md](./.agents/skills/README.md)
 - **Accident guardrails:** [.agents/hooks.json](./.agents/hooks.json) *(prevent accidents only — never a security boundary)*
 - **Governance standards:** [docs/governance/](./docs/governance/)
